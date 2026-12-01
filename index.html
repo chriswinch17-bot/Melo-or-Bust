@@ -7,13 +7,13 @@
 <meta name="description" content="5 hands a day, $10 a hand. Play blackjack by the book against Melo the dealer and send your winnings to the group chat.">
 <meta property="og:title" content="Melo or Bust">
 <meta property="og:description" content="5 hands. $10 a hand. Play it by the book or Melo takes your chips.">
-<meta property="og:url" content="https://meloorbust.netlify.app/">
-<meta property="og:image" content="https://meloorbust.netlify.app/og-image.jpg">
+<meta property="og:url" content="https://chriswinch17-bot.github.io/Melo-or-Bust/">
+<meta property="og:image" content="https://chriswinch17-bot.github.io/Melo-or-Bust/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://meloorbust.netlify.app/og-image.jpg">
+<meta name="twitter:image" content="https://chriswinch17-bot.github.io/Melo-or-Bust/og-image.jpg">
 <meta name="theme-color" content="#1c1210">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
@@ -463,7 +463,7 @@ const upName = v => v === 11 ? "an Ace" : v === 8 ? "an 8" : "a " + v;
 // Basic strategy: multi-deck, dealer stands on soft 17, double after split allowed, no surrender.
 // `first` = this is the opening two-card decision (double and split are only allowed then).
 const ROASTS = ["No, idiot.", "You fucking suck.", "Wrong. Stop playing like Papo.", "Are you serious right now?", "Wrong. Give me your chips.", "Terrible. Absolutely terrible.", "Papo would be proud. That is not a compliment."];
-const SITE = "https://meloorbust.netlify.app/";
+const SITE = "https://chriswinch17-bot.github.io/Melo-or-Bust/";
 const MOVE = { H: "HIT", S: "STAND", D: "DOUBLE", P: "SPLIT" };
 const isPair = cards => cards.length === 2 && cardVal(cards[0].r) === cardVal(cards[1].r);
 function book(cards, up, first) {
