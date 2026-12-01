@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Melo or Bust</title>
-<meta name="description" content="5 hands a day, $10 a hand. Play blackjack by the book against Melo the dealer and send your winnings to the group chat.">
+<meta name="description" content="Play blackjack against Melo the dealer. Daily 5 by-the-book challenge, or unlimited free play.">
 <meta property="og:title" content="Melo or Bust">
 <meta property="og:description" content="5 hands. $10 a hand. Play it by the book or Melo takes your chips.">
 <meta property="og:url" content="https://chriswinch17-bot.github.io/Melo-or-Bust/">
@@ -155,7 +155,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 .banner {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.6); opacity: 0;
-  font-family: var(--display); font-size: 1.9rem; color: var(--gold); text-shadow: 0 3px 0 rgba(0,0,0,.4);
+  font-family: var(--display); font-size: clamp(1.15rem, 6vw, 1.9rem); color: var(--gold); text-shadow: 0 3px 0 rgba(0,0,0,.4);
   white-space: nowrap; transition: .35s cubic-bezier(.2,1.4,.4,1); pointer-events: none; z-index: 5;
   background: var(--felt-dark); padding: 6px 18px; border-radius: 12px; border: 1px solid var(--gold-soft);
 }
@@ -238,10 +238,23 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .sheet h2 { font-family: var(--display); color: var(--gold); font-weight: 400; font-size: 1.5rem; margin: 0; }
 .sheet p { margin: 0; color: var(--text); line-height: 1.45; max-width: 34ch; }
 .eyebrow { font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
-.hero-photo { width: 100%; max-width: 360px; aspect-ratio: 4 / 5; max-height: 48vh; border-radius: 18px; background: var(--photo) 50% 0 / cover no-repeat; border: 3px solid var(--gold); box-shadow: 0 14px 40px rgba(0,0,0,.55); }
+.hero-photo { width: 100%; max-width: 360px; aspect-ratio: 4 / 5; max-height: 34vh; border-radius: 18px; background: var(--photo) 50% 0 / cover no-repeat; border: 3px solid var(--gold); box-shadow: 0 14px 40px rgba(0,0,0,.55); }
 .big-face { width: 128px; height: 128px; border-radius: 50%; border: 4px solid var(--gold); background: #6b4a36 var(--photo) 47% 6% / 320% auto no-repeat; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
 .wide { width: 100%; max-width: 340px; height: 58px; }
 .ghost { background: transparent; color: var(--gold); border: 1.5px solid var(--gold-soft); box-shadow: none; font-size: .95rem; }
+.mode-card { width: 100%; max-width: 360px; display: grid; gap: 5px; text-align: left; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--gold); background: rgba(220,184,98,.08); color: var(--text); font: inherit; cursor: pointer; }
+.mode-card b { font-family: var(--display); font-weight: 400; font-size: 1.45rem; color: var(--gold); line-height: 1.1; }
+.mode-card span { font-size: .88rem; line-height: 1.4; }
+.mode-card em { font-style: normal; font-weight: 800; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.mode-card.main { background: var(--gold); color: var(--ink); }
+.mode-card.main b, .mode-card.main em { color: var(--ink); }
+.mode-card:active { transform: translateY(2px); }
+[hidden] { display: none !important; }
+.card.still { animation: none; }
+.cards.split .hand { transition: opacity .2s; }
+.cards.split .hand.active { filter: drop-shadow(0 0 7px var(--gold)); }
+.cards.split:has(.hand.active) .hand:not(.active) { opacity: .7; }
+.chip.extra { transform: translate(-7px, -7px); }
 .how { display: grid; gap: 8px; width: 100%; max-width: 340px; text-align: left; }
 .how div { display: flex; gap: 10px; align-items: baseline; font-size: .9rem; color: var(--text); }
 .how span { color: var(--gold); font-weight: 800; flex: none; width: 1.2em; }
@@ -297,6 +310,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     <div class="brand">Melo or Bust<small id="modeLabel">Daily 5</small></div>
     <div class="pips" id="pips" aria-label="Hand progress"></div>
     <div class="bank" aria-label="Winnings"><span class="mini-chip"></span><b id="bank">$0</b></div>
+    <button class="help" id="homeBtn" aria-label="Back to the game menu" hidden>⌂</button>
     <button class="help" id="helpBtn" aria-label="Open the hit or stand cheat sheet">?</button>
   </header>
 
@@ -347,13 +361,9 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     <div class="hero-photo" role="img" aria-label="Melo dealing blackjack"></div>
     <div class="eyebrow" id="introDate">Today's table</div>
     <h1>Melo or Bust</h1>
-    <p>I'm Melo, your dealer. Five hands, $10 a hand, same cards for everyone today. Make the call the book makes and you beat me. Get it wrong and I take the hand.</p>
-    <div class="how">
-      <div><span>1</span>You get two cards. I show one, the other stays face down.</div>
-      <div><span>2</span>Hit, stand, double down or split pairs. A right call keeps you going. A wrong call ends the hand.</div>
-      <div><span>3</span>Every call right wins you $10. Most you can take off me is $50.</div>
-    </div>
-    <button class="btn hit wide" id="startBtn">DEAL ME IN</button>
+    <p>I'm Melo, your dealer. Pick a table.</p>
+    <button class="mode-card main" id="startBtn"><b>Daily 5</b><span>Same 5 hands for everyone today, $10 each. Make the book's call and you beat me. Get it wrong and I take the hand. Share your winnings.</span><em id="dailyStatus">Play today's hands</em></button>
+    <button class="mode-card" id="freeBtn"><b>Free Play</b><span>Unlimited hands of real blackjack, $10 a hand. Beat me any way you can. Win or lose, I'll call out every move that's off the book.</span><em id="freeStatus">Start with $100 in chips</em></button>
     <button class="btn ghost wide" id="introHelp">See the cheat sheet first</button>
   </div>
 </div>
@@ -380,6 +390,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     <div class="toast" id="toast" aria-live="polite"></div>
     <pre class="share-text" id="shareText"></pre>
     <div class="countdown" id="countdown"></div>
+    <button class="btn ghost wide" id="resFreeBtn">Free Play: unlimited hands</button>
     <button class="btn ghost wide" id="practiceBtn">Play practice hands (not scored)</button>
   </div>
 </div>
@@ -536,9 +547,9 @@ function newHand(seedStr, wantPair) {
 }
 
 /* ---------- Rendering ---------- */
-function cardEl(c, hidden) {
+function cardEl(c, hidden, still) {
   const el = document.createElement("div");
-  el.className = "card" + ((c.s === "♥" || c.s === "♦") ? " red" : "") + (hidden ? " back" : "");
+  el.className = "card" + ((c.s === "♥" || c.s === "♦") ? " red" : "") + (hidden ? " back" : "") + (still ? " still" : "");
   el.innerHTML = `<span class="c-tl">${c.r}<br>${c.s}</span><span class="c-mid">${c.s}</span><span class="c-br">${c.r}<br>${c.s}</span>`;
   el.setAttribute("aria-label", hidden ? "face-down card" : `${c.r} of ${c.s}`);
   return el;
@@ -671,6 +682,7 @@ function plan(h, choice, ok) {
 }
 
 async function act(choice) {
+  if (S && S.mode === "free") return fAct(choice);
   if (busy || !H || H.over) return;
   busy = true; setButtons("wait");
   const up = cardVal(H.d[0].r);
@@ -752,6 +764,7 @@ function finish(outcome, text, note) {
 }
 
 function next() {
+  if (S && S.mode === "free") return fDeal();
   if (S.idx >= HANDS - 1) return showResults();
   S.idx++; dealHand();
 }
@@ -821,12 +834,210 @@ function tick() {
   clearTimeout(tick.t); tick.t = setTimeout(tick, 1000);
 }
 
+/* ---------- Free Play: real blackjack, unlimited hands ----------
+   Real random cards, real results. Melo grades every call against the book
+   and comments at the end of the hand, even when you win. */
+const FREE_KEY = "mob-free";
+const START_BANK = 100;
+let F = null;
+const WIN_OFF = ["You won, but that was dumb luck.", "Lucky. Don't get used to it.", "You got paid for playing like Papo. Enjoy it while it lasts.", "Money's money, but that was ugly."];
+const LOSE_PERFECT = ["Right play. The cards just hate you.", "That's the book. Sometimes the book loses.", "Played it perfect and still lost. Welcome to blackjack."];
+const WIN_PERFECT = ["By the book and paid. That's how it's done.", "Textbook. Take your money.", "Clean. I hate it."];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+function freeStats() {
+  const s = store.get(FREE_KEY);
+  return s && typeof s.bank === "number" ? s : { bank: START_BANK, hands: 0, calls: 0, right: 0, rebuys: 0, best: START_BANK };
+}
+function saveFree() { store.set(FREE_KEY, F.stats); }
+function renderFreeHeader() {
+  const st = F.stats, pct = st.calls ? Math.round(st.right / st.calls * 100) : 100;
+  $("bank").textContent = "$" + st.bank;
+  $("modeLabel").textContent = `Free play · book ${pct}%`;
+}
+function startFree() {
+  $("intro").hidden = true; $("results").hidden = true;
+  S = { mode: "free", records: [], idx: 0 };
+  F = { stats: freeStats() };
+  $("pips").hidden = true; $("homeBtn").hidden = false;
+  renderFreeHeader();
+  fDeal();
+}
+function leaveFree() {   // going back to the menu mid-hand returns the bet
+  if (F && F.hands && !F.over) { F.stats.bank += F.hands.reduce((a, h) => a + h.bet, 0); F.over = true; saveFree(); }
+}
+
+const fmtTotal = c => { const s = score(c); return (s.soft && s.total < 21 ? "Soft " : "") + s.total + (s.total > 21 ? " bust" : ""); };
+function fTotals(showDealer) {
+  if (F.hands.length > 1) $("pTotal").textContent = F.hands.map((h, k) => (k === F.i && !F.over ? "▸ " : "") + fmtTotal(h.cards)).join("  ·  ");
+  else $("pTotal").textContent = fmtTotal(F.hands[0].cards);
+  $("pTotal").classList.toggle("bust", F.hands.every(h => tot(h.cards) > 21));
+  if (showDealer) { const t = tot(F.d); $("dTotal").textContent = t; $("dTotal").classList.toggle("bust", t > 21); }
+  else { $("dTotal").textContent = "Showing " + cardVal(F.d[0].r); $("dTotal").classList.remove("bust"); }
+}
+function renderFreeHands(fresh) {
+  const box = $("pCards"); box.innerHTML = "";
+  if (F.hands.length === 1) { box.classList.remove("split"); F.hands[0].cards.forEach(c => box.appendChild(cardEl(c, false, c !== fresh))); return; }
+  box.classList.add("split");
+  F.hands.forEach((h, k) => {
+    const el = document.createElement("div");
+    el.className = "hand" + (k === F.i && !F.over ? " active" : "");
+    h.cards.forEach(c => el.appendChild(cardEl(c, false, c !== fresh)));
+    box.appendChild(el);
+  });
+}
+function fButtons(state) {
+  const h = F.hands && F.hands[F.i];
+  const two = !!h && h.cards.length === 2, money = F.stats.bank >= BET;
+  const pair = two && F.hands.length === 1 && isPair(h.cards);
+  $("hitBtn").hidden = $("standBtn").hidden = state === "next";
+  $("nextBtn").hidden = state !== "next";
+  $("nextBtn").textContent = "DEAL AGAIN";
+  $("hitBtn").disabled = $("standBtn").disabled = state !== "play";
+  $("doubleBtn").hidden = state === "next" || !two;
+  $("splitBtn").hidden = state === "next" || !pair;
+  $("doubleBtn").classList.toggle("solo", $("splitBtn").hidden);
+  $("doubleBtn").disabled = !(state === "play" && money);
+  $("splitBtn").disabled = !(state === "play" && money);
+}
+function addChip(cls) {
+  const c = document.createElement("div"); c.className = "chip " + cls; c.textContent = "$10"; $("betSpot").appendChild(c);
+}
+
+async function fDeal() {
+  busy = true;
+  const st = F.stats;
+  let note = "";
+  if (st.bank < BET) { st.bank = START_BANK; st.rebuys++; note = `You're broke. Here's another $${START_BANK}. That's rebuy #${st.rebuys}. `; }
+  st.bank -= BET; saveFree();
+  F.hands = [{ cards: [], bet: BET, done: false }]; F.i = 0; F.d = []; F.misses = []; F.over = false;
+  fButtons("wait");
+  $("pCards").innerHTML = ""; $("pCards").classList.remove("split"); $("dCards").innerHTML = "";
+  $("pTotal").textContent = ""; $("dTotal").textContent = ""; $("banner").className = "banner";
+  placeBet(); renderFreeHeader();
+  say(note + "Bets are in. Dealing…");
+  for (const who of ["p", "d", "p", "d"]) {
+    await wait(260);
+    const c = draw(Math.random);
+    if (who === "p") { F.hands[0].cards.push(c); $("pCards").appendChild(cardEl(c)); }
+    else { F.d.push(c); $("dCards").appendChild(cardEl(c, F.d.length === 2)); }
+  }
+  await wait(250); fTotals(false);
+  const pBJ = tot(F.hands[0].cards) === 21, dBJ = tot(F.d) === 21, upV = cardVal(F.d[0].r);
+  if (pBJ || (dBJ && upV >= 10)) {   // naturals; Melo peeks under an Ace or a 10
+    await wait(400); F.over = true; await fReveal(false);
+    if (pBJ && dBJ) return fSettle(BET, "PUSH", "We both have blackjack. Push.");
+    if (pBJ) return fSettle(BET * 2.5, "BLACKJACK +$15", "<b class=\"ok\">Blackjack.</b> Pays 3 to 2. Don't let it go to your head.");
+    return fSettle(0, "MELO HAS BLACKJACK", "<b class=\"no\">Blackjack.</b> Nothing you could do. Sorry, not sorry.");
+  }
+  say(`Your move. You have <b>${$("pTotal").textContent}</b>, I'm showing <b>${F.d[0].r}</b>.`);
+  busy = false; fButtons("play");
+}
+
+function fBook(h) {
+  const upV = cardVal(F.d[0].r), two = h.cards.length === 2;
+  let b = F.hands.length > 1 ? totals(score(h.cards), upV, two) : book(h.cards, upV, two);
+  if (F.stats.bank < BET && (b.move === "D" || b.move === "P")) b = totals(score(h.cards), upV, false); // can't afford it
+  return b;
+}
+const fSpot = c => c.length === 2 && F.hands.length === 1 && cardVal(c[0].r) === cardVal(c[1].r)
+  ? `${c[0].r}-${c[1].r}` : (score(c).soft ? "soft " : "") + tot(c);
+
+async function fAct(choice) {
+  if (busy || !F || F.over) return;
+  busy = true; fButtons("wait");
+  const h = F.hands[F.i], st = F.stats, b = fBook(h);
+  const ok = choice === b.move;
+  st.calls++; if (ok) st.right++;
+  else F.misses.push({ spot: `${fSpot(h.cards)} vs ${upName(cardVal(F.d[0].r))}`, word: MOVE[b.move], why: b.why });
+  saveFree(); renderFreeHeader();
+
+  if (choice === "P") {
+    st.bank -= BET; saveFree(); renderFreeHeader(); addChip("extra");
+    const [a, c] = h.cards;
+    F.hands = [{ cards: [a], bet: BET, done: false }, { cards: [c], bet: BET, done: false }];
+    renderFreeHands(); fTotals(false); await wait(400);
+    for (const hh of F.hands) { const n = draw(Math.random); hh.cards.push(n); renderFreeHands(n); fTotals(false); await wait(380); }
+    return fContinue();
+  }
+  if (choice === "D") { st.bank -= BET; h.bet += BET; saveFree(); renderFreeHeader(); addChip("extra"); }
+  if (choice === "H" || choice === "D") {
+    await wait(300);
+    const n = draw(Math.random); h.cards.push(n); renderFreeHands(n);
+    await wait(250); fTotals(false);
+    if (choice === "D") h.done = true;
+  } else h.done = true;
+  fContinue();
+}
+
+async function fContinue() {
+  while (F.i < F.hands.length && (F.hands[F.i].done || tot(F.hands[F.i].cards) >= 21)) { F.hands[F.i].done = true; F.i++; }
+  if (F.i < F.hands.length) { renderFreeHands(); fTotals(false); busy = false; fButtons("play"); return; }
+  F.i = F.hands.length - 1; F.over = true;
+  renderFreeHands();
+  const live = F.hands.some(h => tot(h.cards) <= 21);
+  await wait(450);
+  await fReveal(live);
+  const dt = tot(F.d); let back = 0;
+  for (const h of F.hands) {
+    const pt = tot(h.cards);
+    if (pt > 21) continue;
+    if (dt > 21 || pt > dt) back += h.bet * 2; else if (pt === dt) back += h.bet;
+  }
+  const staked = F.hands.reduce((a, h) => a + h.bet, 0), net = back - staked;
+  const text = net > 0 ? `YOU WIN +$${net}` : net < 0 ? `MELO WINS −$${-net}` : "PUSH";
+  fSettle(back, text, freeComment(net));
+}
+
+async function fReveal(drawOut) {
+  const box = $("dCards"), el = cardEl(F.d[1]);
+  el.classList.add("flip"); box.replaceChild(el, box.children[1]);
+  fTotals(true); await wait(550);
+  if (!drawOut) return;
+  while (tot(F.d) < 17) {
+    const c = draw(Math.random); F.d.push(c); box.appendChild(cardEl(c));
+    await wait(300); fTotals(true); await wait(350);
+  }
+}
+
+function fSettle(back, text, line) {
+  const st = F.stats, staked = F.hands.reduce((a, h) => a + h.bet, 0), net = back - staked;
+  st.bank += back; st.hands++; st.best = Math.max(st.best, st.bank); saveFree();
+  F.over = true;
+  banner(text, net > 0 ? "win" : net < 0 ? "lose" : "");
+  if (net > 0) addChip("paid");
+  else if (net < 0) $("betSpot").querySelectorAll(".chip").forEach(c => c.classList.add("lost"));
+  fTotals(true); renderFreeHeader();
+  say(line);
+  busy = false; fButtons("next");
+}
+
+function freeComment(net) {
+  const m = F.misses[0], more = F.misses.length > 1 ? ` (plus ${F.misses.length - 1} more off-book move${F.misses.length > 2 ? "s" : ""})` : "";
+  if (m) {
+    const lead = net > 0 ? pick(WIN_OFF) : net < 0 ? pick(ROASTS) : "Push. You got away with one.";
+    return `<b class="no">${lead}</b> On ${m.spot}, the book says <b>${m.word}</b>${more}. ${m.why}`;
+  }
+  if (net < 0) return `<b class="ok">${pick(LOSE_PERFECT)}</b>`;
+  if (net > 0) return `<b class="ok">${pick(WIN_PERFECT)}</b>`;
+  return `<b class="ok">Push. By the book, no harm done.</b>`;
+}
+
+function refreshIntro() {
+  const saved = store.get(SAVE + todayKey());
+  const done = saved && saved.records ? saved.records.filter(Boolean).length : 0;
+  $("dailyStatus").textContent = done >= HANDS ? "Done today · see your score" : done ? "Pick up where you left off" : "Play today's hands";
+  const fs = freeStats();
+  $("freeStatus").textContent = fs.hands ? `Your stack: $${fs.bank} · ${fs.hands} hands played` : `Start with $${START_BANK} in chips`;
+}
+
 /* ---------- Boot ---------- */
 function startDaily() {
   const key = todayKey();
   const saved = store.get(SAVE + key);
   const records = (saved && Array.isArray(saved.records)) ? saved.records : [];
   S = { mode: "daily", key, records, idx: 0 };
+  $("pips").hidden = false; $("homeBtn").hidden = true;
   $("modeLabel").textContent = "Daily 5";
   const done = records.filter(Boolean).length;
   if (done >= HANDS) { renderPips(); return showResults(); }
@@ -835,6 +1046,7 @@ function startDaily() {
 }
 function startPractice() {
   S = { mode: "practice", key: "practice", records: [], idx: 0 };
+  $("pips").hidden = false; $("homeBtn").hidden = true;
   $("modeLabel").textContent = "Practice";
   $("results").hidden = true;
   dealHand();
@@ -846,8 +1058,7 @@ function startPractice() {
   $("introDate").textContent = "Today's table · " + prettyDate(new Date());
   S = { mode: "daily", key: todayKey(), records: [], idx: 0 }; renderPips();
   const saved = store.get(SAVE + todayKey());
-  if (saved && saved.records && saved.records.filter(Boolean).length >= HANDS) { $("intro").hidden = true; startDaily(); }
-  else if (saved && saved.records && saved.records.filter(Boolean).length) { $("startBtn").textContent = "PICK UP WHERE YOU LEFT OFF"; }
+  refreshIntro();
 
   $("startBtn").onclick = () => { $("intro").hidden = true; startDaily(); };
   $("hitBtn").onclick = () => act("H");
@@ -857,6 +1068,9 @@ function startPractice() {
   $("nextBtn").onclick = next;
   $("copyBtn").onclick = copyScore;
   $("practiceBtn").onclick = startPractice;
+  $("freeBtn").onclick = startFree;
+  $("resFreeBtn").onclick = startFree;
+  $("homeBtn").onclick = () => { if (busy) return; leaveFree(); refreshIntro(); $("results").hidden = true; $("intro").hidden = false; };
   const openCheat = () => { $("cheat").hidden = false; };
   $("helpBtn").onclick = openCheat; $("introHelp").onclick = openCheat;
   $("closeCheat").onclick = () => { $("cheat").hidden = true; };
